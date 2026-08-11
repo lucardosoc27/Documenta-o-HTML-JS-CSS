@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentação Completa — HTML, JavaScript e CSS do Projeto Ford Enter</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body id="topo">
+
+  <header class="capa">
+    <h1>HTML, JavaScript e CSS explicados</h1>
+    <p>Guia de referência completo com tudo que foi usado no projeto Ford Enter — cada tag, palavra-chave e propriedade explicada em linguagem simples, com exemplo real tirado do próprio código.</p>
+  </header>
+
+  <nav class="sumario">
+    <h2>Índice</h2>
+
+    <div class="sumario-grupo">
+      <h3>Parte 1 — HTML Semântico</h3>
+      <ol>
+        <li><a href="#html-config">Configuração da página</a></li>
+        <li><a href="#html-estrutura">Estrutura semântica</a></li>
+        <li><a href="#html-texto">Texto e links</a></li>
+        <li><a href="#html-formulario">Formulário</a></li>
+        <li><a href="#html-midia">Mídia e tabela</a></li>
+      </ol>
+    </div>
+
+    <div class="sumario-grupo">
+      <h3>Parte 2 — JavaScript</h3>
+      <ol>
+        <li><a href="#js-variaveis">Variáveis</a></li>
+        <li><a href="#js-classes">Classes e orientação a objetos</a></li>
+        <li><a href="#js-funcoes">Funções</a></li>
+        <li><a href="#js-controle">Estruturas de controle</a></li>
+        <li><a href="#js-arrays">Arrays</a></li>
+        <li><a href="#js-strings">Strings e formatação</a></li>
+        <li><a href="#js-selecao">Selecionando elementos</a></li>
+        <li><a href="#js-manipulacao">Manipulando a tela</a></li>
+        <li><a href="#js-eventos">Eventos</a></li>
+        <li><a href="#js-erros">Tratamento de erros</a></li>
+      </ol>
+    </div>
+
+    <div class="sumario-grupo">
+      <h3>Parte 3 — CSS</h3>
+      <ol>
+        <li><a href="#css-posicionamento">Posicionamento</a></li>
+        <li><a href="#css-transformacao">Transformação e animação</a></li>
+        <li><a href="#css-layout">Layout (Flexbox e Grid)</a></li>
+        <li><a href="#css-caixa">Caixa (box model)</a></li>
+        <li><a href="#css-cores">Cores e fundo</a></li>
+        <li><a href="#css-tipografia">Tipografia</a></li>
+        <li><a href="#css-outras">Outras propriedades úteis</a></li>
+        <li><a href="#css-responsivo">Responsividade</a></li>
+        <li><a href="#css-pseudo">Pseudoclasses</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+    <h2 class="parte-header">Parte 1 — HTML Semântico</h2>
+    <p class="parte-descricao">HTML não é sobre "fazer aparecer na tela" (isso é papel do CSS) — é sobre dar <strong>significado</strong> a cada parte da página, tanto pra quem lê o código quanto para leitores de tela e mecanismos de busca.</p>
+
+    <section id="html-config">
+      <h3 class="subsecao-titulo">1.1 — Configuração da página (não aparece visualmente)</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;!DOCTYPE html&gt;</code></div>
+        <div class="termo-body">
+          <p>A primeira linha de qualquer arquivo HTML. Avisa o navegador "isso aqui é HTML5, use as regras modernas pra interpretar". Sem essa linha, alguns navegadores entram num modo antigo de compatibilidade que pode bagunçar o layout.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-br"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;html lang="pt-br"&gt;</code></div>
+        <div class="termo-body">
+          <p>A tag que envolve a página inteira. O atributo <code>lang</code> diz qual idioma o conteúdo está escrito — usado por leitores de tela (pra pronunciar certo) e por tradutores automáticos do navegador.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;html lang="pt-br"&gt;
+  ...
+&lt;/html&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;head&gt;</code></div>
+        <div class="termo-body">
+          <p>Guarda informações <strong>sobre</strong> a página que não aparecem diretamente na tela — título da aba, links para CSS/ícones, configurações. É "os bastidores" da página.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Ford Ranger - Home&lt;/title&gt;
+&lt;/head&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;meta charset="UTF-8"&gt;</code></div>
+        <div class="termo-body">
+          <p>Define a codificação de caracteres da página. UTF-8 é o padrão universal que suporta acentos, cedilha e caracteres especiais (essencial pra qualquer página em português). Sem isso, palavras como "não" podem aparecer como "nÃ£o".</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;meta charset="UTF-8"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;meta name="viewport"&gt;</code></div>
+        <div class="termo-body">
+          <p>Configura como a página se comporta em telas pequenas (celular). Sem essa linha, o celular tentaria mostrar a página no tamanho de desktop, forçando o usuário a dar zoom pra ler qualquer coisa.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;title&gt;</code></div>
+        <div class="termo-body">
+          <p>O texto que aparece na aba do navegador (e no resultado de busca do Google). Cada página do site deve ter um título diferente e descritivo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;title&gt;Ford Ranger - Home&lt;/title&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;link&gt;</code></div>
+        <div class="termo-body">
+          <p>Conecta a página a um arquivo externo — geralmente um CSS (<code>rel="stylesheet"</code>) ou o ícone da aba (<code>rel="icon"</code>). Não tem tag de fechamento.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;link rel="stylesheet" href="anexo_desafio_htmlcss/css/style.css"&gt;
+&lt;link rel="icon" href="anexo_desafio_htmlcss/img/ford-96.png"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;script&gt;</code></div>
+        <div class="termo-body">
+          <p>Carrega ou escreve código JavaScript. Pode vir com <code>src="arquivo.js"</code> (carrega um arquivo externo) ou com código direto escrito entre as tags.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;script src="anexo_desafio_htmlcss/js/carousel.js"&gt;&lt;/script&gt;</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="html-estrutura">
+      <h3 class="subsecao-titulo">1.2 — Estrutura semântica</h3>
+      <p style="color:#52606d; margin-bottom:1.2rem; font-size:0.95rem;">Cada uma dessas tags diz "aqui dentro tem um tipo específico de conteúdo" — diferente da <code>&lt;div&gt;</code>, que não diz nada sobre o que tem dentro dela.</p>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;body&gt;</code></div>
+        <div class="termo-body">
+          <p>Envolve <strong>todo</strong> o conteúdo visível da página — tudo que aparece na tela do usuário fica dentro dela. Só pode existir um <code>&lt;body&gt;</code> por página.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;main&gt;...&lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;header&gt;</code></div>
+        <div class="termo-body">
+          <p>O cabeçalho de introdução de uma página (ou de uma seção). Geralmente contém logo, título e menu de navegação. Só pode existir <strong>um por página</strong> quando usado no nível mais alto (fora de qualquer <code>&lt;article&gt;</code> ou <code>&lt;section&gt;</code>).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;header class="cabecalho"&gt;
+  &lt;img src="..." class="logo"&gt;
+  &lt;nav class="menu"&gt;...&lt;/nav&gt;
+&lt;/header&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;nav&gt;</code></div>
+        <div class="termo-body">
+          <p>Agrupa os principais links de navegação do site (o menu). Nem todo grupo de links precisa de <code>&lt;nav&gt;</code> — só os que representam navegação primária pela página/site.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;nav class="menu"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;main&gt;</code></div>
+        <div class="termo-body">
+          <p>Envolve o conteúdo <strong>principal e único</strong> daquela página específica — o que muda de página pra página (diferente de header/footer, que se repetem). Só um <code>&lt;main&gt;</code> por página, e nunca dentro de <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code> ou <code>&lt;aside&gt;</code>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;main&gt;
+  &lt;section class="destaque"&gt;...&lt;/section&gt;
+&lt;/main&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;section&gt;</code></div>
+        <div class="termo-body">
+          <p>Agrupa um bloco temático de conteúdo relacionado — geralmente com seu próprio título. Pense nela como "um capítulo" dentro da página.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;section class="comparacao"&gt;
+  &lt;h2&gt;Compare os modelos&lt;/h2&gt;
+  ...
+&lt;/section&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;article&gt;</code></div>
+        <div class="termo-body">
+          <p>Representa um bloco de conteúdo que <strong>faz sentido sozinho</strong>, independente do resto da página — como se pudesse ser "recortado" e reaproveitado em outro lugar (um post de blog, uma notícia, um card de produto).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;article class="card-carro"&gt;
+  &lt;img src="..." class="card-imagem"&gt;
+  ...
+&lt;/article&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;footer&gt;</code></div>
+        <div class="termo-body">
+          <p>O rodapé — informações de encerramento como copyright, links de política, redes sociais. Assim como o <code>&lt;header&gt;</code>, pode existir uma vez por página (ou uma vez por seção, se fizer sentido).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;footer class="rodape"&gt;
+  &lt;p class="rodape-copyright"&gt;Copyright © 2026...&lt;/p&gt;
+&lt;/footer&gt;</pre>
+        </div>
+      </article>
+
+      <div class="destaque-box">
+        <strong>E a <code>&lt;div&gt;</code>?</strong> Ela é a tag "neutra" — não tem significado nenhum, só serve pra agrupar elementos visualmente (pra aplicar CSS num bloco). Use tags semânticas quando o conteúdo tiver um papel claro (cabeçalho, navegação, artigo...); use <code>&lt;div&gt;</code> só quando for puramente estrutural/estilo, sem significado próprio — como o <code>.pagina-wrapper</code> do projeto, que só existe pra aplicar a borda lateral e centralizar a página.
+      </div>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="html-texto">
+      <h3 class="subsecao-titulo">1.3 — Texto e links</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;h1&gt; e &lt;h2&gt;</code></div>
+        <div class="termo-body">
+          <p>Títulos e subtítulos, em ordem de importância (<code>h1</code> é o mais importante da página, geralmente só um por página; <code>h2</code> são subtítulos dentro dela). Nunca pule níveis só pra deixar o texto menor visualmente — isso é papel do CSS, não da escolha da tag.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;h1&gt;Assista ao vídeo de lançamento&lt;/h1&gt;
+&lt;h2&gt;Compare os modelos&lt;/h2&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;p&gt;</code></div>
+        <div class="termo-body">
+          <p>Um parágrafo de texto corrido. É a tag padrão pra qualquer bloco de texto que não seja título.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;p class="rodape-copyright"&gt;
+  Copyright &amp;copy; 2026 Ford Motor Company...
+&lt;/p&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;span&gt;</code></div>
+        <div class="termo-body">
+          <p>Um "pedacinho" de texto <strong>dentro</strong> de outro elemento, que você quer estilizar separadamente do resto. Diferente da <code>&lt;div&gt;</code> (que ocupa a linha inteira), <code>&lt;span&gt;</code> fica "na mesma linha" do texto ao redor.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;span class="card-titulo"&gt;XL Cabine Simples...&lt;/span&gt;
+&lt;span class="card-preco"&gt;R$ 183.850&lt;/span&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;a&gt;</code></div>
+        <div class="termo-body">
+          <p>Um link. O atributo <code>href</code> diz pra onde ele leva. <code>target="_blank"</code> abre numa aba nova; <code>rel="noopener noreferrer"</code> é uma camada extra de segurança recomendada sempre que se usa <code>target="_blank"</code> pra links externos.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;a href="https://www.instagram.com/fordbrasil/" target="_blank" rel="noopener noreferrer"&gt;
+  &lt;i class="fa-brands fa-instagram"&gt;&lt;/i&gt;
+&lt;/a&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;ul&gt; e &lt;li&gt;</code></div>
+        <div class="termo-body">
+          <p><code>ul</code> (unordered list) é uma lista sem numeração — cada item dela é um <code>&lt;li&gt;</code> (list item). Usada mesmo quando visualmente não parece uma "lista" (como um menu de navegação), porque semanticamente é um conjunto de itens relacionados.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;ul&gt;
+  &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="contato.html"&gt;Contato&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="html-formulario">
+      <h3 class="subsecao-titulo">1.4 — Formulário</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;form&gt;</code></div>
+        <div class="termo-body">
+          <p>Envolve todos os campos de um formulário. Eventos como <code>onsubmit</code> ficam nela, disparando quando o usuário envia os dados (clicando no botão ou apertando Enter).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;form class="formulario-contato" onsubmit="Post(this); return false;"&gt;
+  ...
+&lt;/form&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;label&gt;</code></div>
+        <div class="termo-body">
+          <p>O rótulo de um campo. O atributo <code>for="id-do-campo"</code> conecta o texto ao campo correspondente — clicar no texto do label ativa/foca o campo, o que aumenta bastante a área clicável (essencial pra checkboxes pequenos, por exemplo).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;label for="nome"&gt;Nome&lt;/label&gt;
+&lt;input type="text" id="nome" name="nome"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;input&gt;</code></div>
+        <div class="termo-body">
+          <p>Um campo de entrada. O atributo <code>type</code> muda completamente o comportamento: <code>text</code> (texto livre), <code>email</code> (valida formato de e-mail), <code>tel</code> (teclado numérico no celular), <code>search</code> (campo de busca), <code>checkbox</code> (caixa de marcar). Não tem tag de fechamento.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;input type="email" id="email" name="email" required&gt;
+&lt;input type="checkbox" name="modelo" id="modelo1"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;select&gt; e &lt;option&gt;</code></div>
+        <div class="termo-body">
+          <p><code>select</code> cria uma lista suspensa (dropdown); cada <code>option</code> dentro dela é uma escolha possível. O atributo <code>value</code> de cada option é o que realmente é enviado/lido pelo JavaScript — pode ser diferente do texto exibido.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;select id="tipo" name="tipo"&gt;
+  &lt;option value="elogio"&gt;Elogio&lt;/option&gt;
+  &lt;option value="reclamacao"&gt;Reclamação&lt;/option&gt;
+&lt;/select&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;textarea&gt;</code></div>
+        <div class="termo-body">
+          <p>Um campo de texto de <strong>múltiplas linhas</strong> (diferente do <code>&lt;input type="text"&gt;</code>, que é de uma linha só). O atributo <code>rows</code> define quantas linhas de altura ele começa mostrando.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;textarea id="mensagem" name="mensagem" rows="5"&gt;&lt;/textarea&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;button&gt;</code></div>
+        <div class="termo-body">
+          <p>Um botão clicável. Com <code>type="submit"</code> dentro de um formulário, ele envia o formulário automaticamente; com <code>type="button"</code>, não faz nada sozinho — precisa de um <code>onclick</code> apontando pra uma função.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;button type="button" class="btn-comparar" onclick="ShowCompare()"&gt;
+  Comparar Carros
+&lt;/button&gt;</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="html-midia">
+      <h3 class="subsecao-titulo">1.5 — Mídia e tabela</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;img&gt;</code></div>
+        <div class="termo-body">
+          <p>Exibe uma imagem. <code>src</code> é o caminho do arquivo; <code>alt</code> é o texto alternativo, lido por leitores de tela e mostrado se a imagem falhar ao carregar — nunca deve ficar vazio numa imagem de conteúdo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;img src="anexo_desafio_htmlcss/img/logo-ford-256.png" alt="Logomarca Ford" class="logo"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;i&gt; (ícone)</code></div>
+        <div class="termo-body">
+          <p>Tecnicamente a tag <code>&lt;i&gt;</code> significa "texto em itálico" — mas bibliotecas de ícones como o Font Awesome "reaproveitam" ela como um espaço vazio pra desenhar um ícone via CSS, baseado na classe usada (<code>fa-brands fa-instagram</code>, por exemplo).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;i class="fa-solid fa-magnifying-glass"&gt;&lt;/i&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;table&gt;, &lt;tbody&gt;, &lt;tr&gt;, &lt;td&gt;</code></div>
+        <div class="termo-body">
+          <p>Estrutura de tabela: <code>table</code> é a tabela inteira, <code>tbody</code> agrupa o "corpo" das linhas, <code>tr</code> (table row) é uma linha, <code>td</code> (table data) é uma célula individual dentro da linha. Cada <code>td</code> pode ter um <code>id</code> próprio, útil pra JavaScript preencher célula por célula.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;table class="tabela-comparacao"&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Modelo&lt;/td&gt;
+      &lt;td id="compare_modelo_0"&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <h2 class="parte-header">Parte 2 — JavaScript</h2>
+    <p class="parte-descricao">JavaScript é o que dá <strong>comportamento</strong> à página — reage a cliques, calcula coisas, muda o que está na tela sem precisar recarregar.</p>
+
+    <section id="js-variaveis">
+      <h3 class="subsecao-titulo">2.1 — Variáveis</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>let</code></div>
+        <div class="termo-body">
+          <p>Cria uma variável cujo valor <strong>pode ser reatribuído</strong> depois. É a escolha padrão quando você sabe que o valor vai mudar (um contador, um valor que é recalculado).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>let carouselArr = [];
+let posicao = GetCarArrPosition(carArr, carClass);</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>const</code></div>
+        <div class="termo-body">
+          <p>Cria uma variável que <strong>não pode ser reatribuída</strong> depois de criada. Usada por padrão sempre que o valor não muda — deixa o código mais previsível, porque quem lê sabe que aquele valor é fixo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>const carouselDiv = document.getElementById("carousel");
+const slide = Carousel._arr[Carousel._sequence];</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>var</code></div>
+        <div class="termo-body">
+          <p>A forma <strong>antiga</strong> de declarar variáveis, de antes de <code>let</code>/<code>const</code> existirem. Tem um comportamento de escopo mais confuso e imprevisível. Hoje é considerada ultrapassada — prefira sempre <code>let</code> ou <code>const</code>.</p>
+          <span class="rotulo">Só pra reconhecer, não usamos no projeto</span>
+          <pre>var nome = document.getElementById("nomeid"); // evitar</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="js-classes">
+      <h3 class="subsecao-titulo">2.2 — Classes e orientação a objetos</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>class</code></div>
+        <div class="termo-body">
+          <p>Um "molde" pra criar objetos parecidos. Descreve quais informações (atributos) e comportamentos (métodos) cada objeto criado a partir dela vai ter.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>class Car {
+    constructor(nome, preco, ...) { ... }
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>constructor</code></div>
+        <div class="termo-body">
+          <p>Uma função especial que roda automaticamente toda vez que um objeto novo é criado a partir da classe (com <code>new</code>). Serve pra preencher os dados iniciais daquele objeto específico.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>constructor(image, title, url) {
+    this.Image = image;
+    this.Title = title;
+    this.Url = url;
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>this</code></div>
+        <div class="termo-body">
+          <p>Se refere ao objeto <strong>específico</strong> que está sendo criado/manipulado naquele momento. <code>this.Image = image</code> guarda o valor <strong>permanentemente</strong> naquele objeto — sem o <code>this</code>, o valor se perderia assim que a função terminasse.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>this.nome = nome;
+this.preco = preco;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>static</code></div>
+        <div class="termo-body">
+          <p>Marca um atributo ou método como pertencente à <strong>classe inteira</strong>, não a um objeto individual. Existe uma única cópia, compartilhada — diferente dos atributos criados no <code>constructor</code>, que cada objeto tem o seu próprio.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>static _sequence = 0;
+static Next() { ... }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>new</code></div>
+        <div class="termo-body">
+          <p>Cria um objeto novo a partir de uma classe, chamando o <code>constructor</code> dela com os valores que você passar.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>new Carousel("imagem_1.jpg", "Está é a nova Ranger...", "lancamento.html")</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>instanceof</code></div>
+        <div class="termo-body">
+          <p>Verifica se um objeto foi criado a partir de uma classe específica, devolvendo <code>true</code> ou <code>false</code>. Usado pra garantir que a função só continue se receber o tipo certo de dado.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>if(carClass instanceof Car) {
+    ...
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="js-funcoes">
+      <h3 class="subsecao-titulo">2.3 — Funções</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>function</code> tradicional</div>
+        <div class="termo-body">
+          <p>A forma clássica de declarar uma função — um bloco de código reutilizável, que pode receber parâmetros e devolver (<code>return</code>) um resultado.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>function SetCarToCompare(el, carClass) {
+    if(carClass instanceof Car) { ... }
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>Arrow function</code> <code>=&gt;</code></div>
+        <div class="termo-body">
+          <p>Uma forma mais curta de escrever funções, principalmente quando são pequenas ou anônimas. Quando o corpo é uma linha só, dá pra omitir <code>function</code>, as chaves <code>{ }</code> e até o <code>return</code>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>// Forma tradicional
+setInterval(function() { Carousel.Next(); }, 2000);
+
+// Arrow function (mesma coisa, mais curto)
+setInterval(() => Carousel.Next(), 2000);</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="js-controle">
+      <h3 class="subsecao-titulo">2.4 — Estruturas de controle e repetição</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>if / else</code></div>
+        <div class="termo-body">
+          <p>Executa um bloco de código <strong>só se</strong> uma condição for verdadeira; o <code>else</code> (opcional) roda quando a condição é falsa.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>if (el.checked) {
+    carArr.push(carClass);
+} else {
+    carArr.splice(posicao, 1);
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>for</code></div>
+        <div class="termo-body">
+          <p>Repete um bloco de código um número <strong>determinado</strong> de vezes — você sabe de antemão quantas voltas vai dar (controlado por um contador).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>for(let i = 0; i < arr.length; i++){
+    if(arr[i].nome === carClass.nome)
+        return i;
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>while</code></div>
+        <div class="termo-body">
+          <p>Repete um bloco de código <strong>até que</strong> uma condição pare de ser verdadeira — usado quando não se sabe de antemão quantas voltas serão necessárias.</p>
+          <span class="rotulo">Exemplo (do desafio de lógica)</span>
+          <pre>while (isNaN(valor) || valor <= 0) {
+    valor = parseFloat(prompt(mensagem));
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>forEach</code></div>
+        <div class="termo-body">
+          <p>Percorre <strong>cada item</strong> de um array, executando uma função pra cada um — sem precisar de um contador manual como no <code>for</code>. A função recebe o item atual e, opcionalmente, o índice dele.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>carArr.forEach(function(carro, index){
+    document.getElementById(`compare_modelo_${index}`).innerHTML = carro.nome;
+});</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="js-arrays">
+      <h3 class="subsecao-titulo">2.5 — Arrays</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>push()</code></div>
+        <div class="termo-body">
+          <p>Adiciona um item no <strong>final</strong> do array.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>carouselArr.push(new Carousel("imagem_1.jpg", "...", "lancamento.html"));</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>pop()</code></div>
+        <div class="termo-body">
+          <p>Remove e devolve o <strong>último</strong> item do array.</p>
+          <span class="rotulo">Só pra reconhecer, não usamos no projeto</span>
+          <pre>let ultimo = carArr.pop();</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>splice()</code></div>
+        <div class="termo-body">
+          <p>Remove (e opcionalmente insere) itens em <strong>qualquer posição</strong> do array — não só do início ou fim. <code>splice(posição, quantidade)</code> remove a quantidade indicada, a partir daquela posição.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>carArr.splice(posicao, 1); // remove 1 item na posição encontrada</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>includes()</code></div>
+        <div class="termo-body">
+          <p>Verifica se um valor existe dentro de um array, devolvendo <code>true</code> ou <code>false</code>.</p>
+          <span class="rotulo">Exemplo (versão simplificada do jogo de números)</span>
+          <pre>if (segredo.includes(Number(input.value))) {
+    alert("Você acertou!");
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="js-strings">
+      <h3 class="subsecao-titulo">2.6 — Strings e formatação</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>Template literals</code> <code>${}</code></div>
+        <div class="termo-body">
+          <p>Uma forma de juntar texto fixo com variáveis, usando <strong>crases</strong> (<code>` `</code>) no lugar de aspas, e colocando as variáveis dentro de <code>${ }</code>. Mais fácil de ler que concatenar com <code>+</code>, e permite quebra de linha direta.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>tituloDiv.innerHTML = `<a href='${slide.Url}'>${slide.Title}</a>`;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>.replace()</code> com regex</div>
+        <div class="termo-body">
+          <p>Substitui trechos de um texto que batem com um padrão (expressão regular). <code>/[^0-9]/g</code> significa "qualquer caractere que não seja número, em todas as ocorrências" — usado pra filtrar o que o usuário pode digitar.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>input.value = input.value.replace(/[^0-9-]/g, '');</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>.toLocaleString()</code></div>
+        <div class="termo-body">
+          <p>Formata um número seguindo as convenções de uma região — no caso <code>'pt-BR'</code>, adiciona ponto como separador de milhar. Combinado com <code>minimumFractionDigits</code>/<code>maximumFractionDigits</code>, força sempre duas casas decimais.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>carro.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+// 183850 vira "183.850,00"</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="js-selecao">
+      <h3 class="subsecao-titulo">2.7 — Selecionando elementos do HTML</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>document.getElementById()</code></div>
+        <div class="termo-body">
+          <p>Busca <strong>um único</strong> elemento na página, pelo valor exato do atributo <code>id</code>. Como cada <code>id</code> só pode existir uma vez na página, esse método sempre encontra no máximo um elemento.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>const carouselDiv = document.getElementById("carousel");</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>document.querySelector()</code></div>
+        <div class="termo-body">
+          <p>Busca o <strong>primeiro</strong> elemento que bate com um seletor CSS qualquer — pode ser um <code>id</code> (<code>"#carousel"</code>), uma classe (<code>".card-carro"</code>), uma tag (<code>"button"</code>), ou combinações mais complexas. Mais flexível que <code>getElementById</code>, mas faz a mesma coisa quando usado com um <code>#id</code>.</p>
+          <span class="rotulo">Como o professor usou (equivalente ao getElementById)</span>
+          <pre>const carouselDiv = document.querySelector("#carousel");</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>document.querySelectorAll()</code></div>
+        <div class="termo-body">
+          <p>Como o <code>querySelector</code>, mas busca <strong>todos</strong> os elementos que batem com o seletor, devolvendo uma lista — útil quando você precisa fazer a mesma coisa em vários elementos de uma vez (geralmente combinado com <code>forEach</code>).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>document.querySelectorAll(".card-checkbox").forEach(function (checkbox) {
+    checkbox.checked = false;
+});</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="js-manipulacao">
+      <h3 class="subsecao-titulo">2.8 — Manipulando o que já está na tela</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>.innerHTML</code></div>
+        <div class="termo-body">
+          <p>Lê ou <strong>substitui</strong> todo o conteúdo HTML de dentro de um elemento. Ao atribuir um valor novo, tudo que estava lá antes é apagado e trocado pelo novo conteúdo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>tituloDiv.innerHTML = `<a href='${slide.Url}'>${slide.Title}</a>`;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>.style</code></div>
+        <div class="termo-body">
+          <p>Acessa e modifica o CSS de um elemento <strong>diretamente pelo JavaScript</strong>, em vez de escrever num arquivo <code>.css</code>. Útil quando o valor precisa mudar dinamicamente (como trocar a imagem de fundo do carrossel).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>carouselDiv.style.backgroundImage = `url('...${slide.Image}')`;
+carouselDiv.style.backgroundSize = "cover";</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>.value</code></div>
+        <div class="termo-body">
+          <p>Lê ou define o <strong>conteúdo digitado</strong> num campo de formulário (input, textarea, select). Repare que <code>elemento</code> sozinho é a caixinha inteira; <code>elemento.value</code> é o texto de dentro dela.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>let nome = document.getElementById("nome");
+alert(`Obrigado sr(a) ${nome.value}...`);</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>.checked</code></div>
+        <div class="termo-body">
+          <p>Propriedade exclusiva de checkboxes e radio buttons — vale <code>true</code> quando marcado, <code>false</code> quando não. Pode ser lida (pra saber o estado) ou definida (pra marcar/desmarcar via código).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>if (el.checked) {
+    carArr.push(carClass);
+} else {
+    el.checked = false; // desmarca à força
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="js-eventos">
+      <h3 class="subsecao-titulo">2.9 — Eventos</h3>
+      <p style="color:#52606d; margin-bottom:1.2rem; font-size:0.95rem;">Eventos são "gatilhos" — dizem ao JavaScript pra rodar uma função quando algo específico acontece na página.</p>
+
+      <article class="termo">
+        <div class="termo-header"><code>onclick</code></div>
+        <div class="termo-body">
+          <p>Dispara uma função quando o elemento é <strong>clicado</strong>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;button onclick="ShowCompare()"&gt;Comparar Carros&lt;/button&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>onchange</code></div>
+        <div class="termo-body">
+          <p>Dispara quando o valor de um campo <strong>muda e perde o foco</strong> (ou, em checkboxes, imediatamente ao marcar/desmarcar).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;input type="checkbox" onchange="SetCarToCompare(this, new Car(...))"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>onsubmit</code></div>
+        <div class="termo-body">
+          <p>Dispara quando um formulário é <strong>enviado</strong> (clique no botão de envio ou Enter num campo). Retornar <code>false</code> impede o comportamento padrão do navegador de recarregar a página.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;form onsubmit="Post(this); return false;"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>oninput</code></div>
+        <div class="termo-body">
+          <p>Dispara a <strong>cada tecla digitada</strong> num campo — em tempo real, diferente do <code>onchange</code> que espera perder o foco.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;form oninput="MostrarDadosConsole(this)"&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>addEventListener()</code></div>
+        <div class="termo-body">
+          <p>Forma <strong>alternativa</strong> de "escutar" eventos, escrita inteiramente em JavaScript (em vez de um atributo no HTML, como <code>onclick</code>). É a abordagem mais recomendada em projetos profissionais, porque separa completamente o HTML do comportamento.</p>
+          <span class="rotulo">Como ficaria (não usamos no projeto, mas vale conhecer)</span>
+          <pre>document.querySelector(".btn-comparar").addEventListener("click", ShowCompare);</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>setInterval()</code></div>
+        <div class="termo-body">
+          <p>Executa uma função repetidamente, de tempos em tempos (em milissegundos). Usado pro carrossel trocar de slide sozinho.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>Carousel._interval = setInterval(() => Carousel.Next(), 2000);</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>window.onload</code></div>
+        <div class="termo-body">
+          <p>Dispara uma função assim que a página <strong>termina de carregar por completo</strong> — usado pra garantir que algo rode depois de tudo pronto (inclusive depois de qualquer restauração automática do navegador).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>window.onload = function () {
+    document.querySelectorAll(".card-checkbox").forEach(c => c.checked = false);
+};</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="js-erros">
+      <h3 class="subsecao-titulo">2.10 — Tratamento de erros</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>throw</code></div>
+        <div class="termo-body">
+          <p>Interrompe a execução da função imediatamente e "lança" um erro personalizado — útil pra avisar que a função foi usada de um jeito errado (por exemplo, sem passar o parâmetro esperado).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>static Start(arr) {
+    if(arr && arr.length > 0) { ... }
+    else { throw "Method Start need a Array Variable."; }
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <h2 class="parte-header">Parte 3 — CSS</h2>
+    <p class="parte-descricao">CSS controla a <strong>aparência</strong> — cor, tamanho, posição, espaçamento. Se HTML é o esqueleto e JavaScript o comportamento, CSS é a roupa.</p>
+
+    <section id="css-posicionamento">
+      <h3 class="subsecao-titulo">3.1 — Posicionamento</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>position</code></div>
+        <div class="termo-body">
+          <p><code>relative</code> mantém o elemento no fluxo normal, mas vira "ponto de referência" para filhos <code>absolute</code>. <code>absolute</code> tira o elemento do fluxo normal e o posiciona em relação ao ancestral <code>relative</code> mais próximo. <code>fixed</code> posiciona em relação à tela inteira, ignorando o scroll da página.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-wrapper { position: relative; }
+.carousel-seta { position: absolute; }
+#compare { position: fixed; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>top / left / right / bottom</code></div>
+        <div class="termo-body">
+          <p>Definem a distância do elemento em relação a cada borda do seu "ponto de referência" — só funcionam em elementos com <code>position</code> diferente de <code>static</code> (o padrão).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta-esquerda { left: 1rem; }
+.carousel-seta-direita { right: 1rem; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>z-index</code></div>
+        <div class="termo-body">
+          <p>Controla qual elemento fica <strong>por cima</strong> de qual, quando dois se sobrepõem na tela. Quanto maior o número, mais "na frente" fica — só tem efeito em elementos posicionados (<code>relative</code>, <code>absolute</code> ou <code>fixed</code>).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta { z-index: 10; }
+#compare { z-index: 1000; }</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="css-transformacao">
+      <h3 class="subsecao-titulo">3.2 — Transformação e animação</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>transform: translateY()</code></div>
+        <div class="termo-body">
+          <p>Move um elemento no eixo <strong>vertical</strong> (Y), sem afetar o fluxo dos elementos ao redor. Com valor negativo em porcentagem (<code>-50%</code>), move pra cima na medida da metade da própria altura — a técnica mais usada pra centralizar verticalmente algo de tamanho variável.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta {
+    top: 50%;
+    transform: translateY(-50%);
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>transform: translate()</code></div>
+        <div class="termo-body">
+          <p>Move nos dois eixos ao mesmo tempo (horizontal e vertical). Combinado com <code>top: 50%; left: 50%</code>, é a técnica clássica pra centralizar um elemento perfeitamente no meio de outro.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>#compare {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>transform: scale()</code></div>
+        <div class="termo-body">
+          <p>Aumenta ou diminui o tamanho de um elemento. <code>scale(1.1)</code> deixa 10% maior; <code>scale(1)</code> é o tamanho original. Muito usado em efeitos de hover.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.link-menu:hover {
+    transform: scale(1.05);
+}</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>transition</code></div>
+        <div class="termo-body">
+          <p>Anima suavemente a mudança de uma ou mais propriedades CSS, em vez da troca ser instantânea. Formato: <code>propriedade duração curva</code>. <code>ease</code> é a curva "natural" (começa devagar, acelera, desacelera no fim).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>transition: background-color 0.3s ease, transform 0.2s ease;</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="css-layout">
+      <h3 class="subsecao-titulo">3.3 — Layout (Flexbox e Grid)</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>display: flex</code></div>
+        <div class="termo-body">
+          <p>Transforma um elemento num container flexível — os filhos dele se organizam automaticamente numa linha (ou coluna), facilitando alinhar, distribuir espaço e centralizar.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.redes-sociais { display: flex; gap: 1rem; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>flex-direction</code></div>
+        <div class="termo-body">
+          <p>Define a direção dos filhos dentro de um <code>display: flex</code> — <code>row</code> (lado a lado, padrão) ou <code>column</code> (empilhados verticalmente).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.pagina-wrapper { display: flex; flex-direction: column; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>justify-content</code></div>
+        <div class="termo-body">
+          <p>Controla o alinhamento dos filhos no eixo <strong>principal</strong> do flexbox (horizontal, se <code>flex-direction</code> for <code>row</code>). Valores comuns: <code>center</code> (centraliza), <code>space-between</code> (espalha nas bordas), <code>flex-start</code>/<code>flex-end</code>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.menu { justify-content: center; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>align-items</code></div>
+        <div class="termo-body">
+          <p>Controla o alinhamento dos filhos no eixo <strong>secundário</strong> (vertical, se <code>flex-direction</code> for <code>row</code>) — o "parceiro" do <code>justify-content</code>, cuidando do outro eixo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.destaque-conteudo { align-items: center; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>gap</code></div>
+        <div class="termo-body">
+          <p>Define o espaço entre os filhos de um container flex ou grid, sem precisar de margens individuais em cada um.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.cards-carros { display: flex; gap: 2.5rem; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>display: grid</code> e <code>grid-template-columns</code></div>
+        <div class="termo-body">
+          <p><code>display: grid</code> organiza os filhos numa grade de linhas e colunas. <code>grid-template-columns</code> define quantas colunas existem e o tamanho de cada uma (<code>1fr</code> significa "uma fração do espaço disponível").</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.cabecalho { display: grid; grid-template-columns: 1fr auto 1fr; }</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="css-caixa">
+      <h3 class="subsecao-titulo">3.4 — Caixa (box model)</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>width / height</code></div>
+        <div class="termo-body">
+          <p>Definem a largura e altura de um elemento. Podem usar unidades fixas (<code>px</code>) ou relativas (<code>%</code>, <code>vw</code>, <code>vh</code>).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta { width: 44px; height: 44px; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>max-width / min-height</code></div>
+        <div class="termo-body">
+          <p><code>max-width</code> impede que o elemento fique <strong>maior</strong> que um limite, mesmo que o espaço disponível permita — essencial pra layouts responsivos. <code>min-height</code> garante uma altura <strong>mínima</strong>, mesmo com pouco conteúdo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.destaque-conteudo { max-width: 1700px; }
+.pagina-wrapper { min-height: 100vh; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>padding</code></div>
+        <div class="termo-body">
+          <p>O espaço <strong>interno</strong> de um elemento — entre a borda dele e o conteúdo de dentro.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.popup-conteudo { padding: 2rem; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>margin</code></div>
+        <div class="termo-body">
+          <p>O espaço <strong>externo</strong> de um elemento — entre a borda dele e os elementos vizinhos. <code>margin: 0 auto</code> é a técnica clássica pra centralizar um bloco horizontalmente.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.pagina-wrapper { margin: 0 auto; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>box-sizing</code></div>
+        <div class="termo-body">
+          <p>Define se <code>padding</code> e <code>border</code> são <strong>somados</strong> à largura definida (padrão) ou <strong>incluídos</strong> dentro dela. <code>border-box</code> (o mais usado hoje) faz o segundo — muito mais previsível na hora de calcular tamanhos.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>* { box-sizing: border-box; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>border-radius</code></div>
+        <div class="termo-body">
+          <p>Arredonda os cantos de um elemento. Valores pequenos (<code>8px</code>) dão um leve arredondado; <code>50%</code> transforma um elemento quadrado num círculo perfeito.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta { border-radius: 50%; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>box-shadow</code></div>
+        <div class="termo-body">
+          <p>Adiciona uma sombra ao redor do elemento. Formato: <code>deslocamento-x deslocamento-y desfoque cor</code>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.popup-conteudo { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>border</code></div>
+        <div class="termo-body">
+          <p>Desenha uma borda sólida ao redor do elemento. Formato: <code>espessura estilo cor</code>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.pagina-wrapper { border-left: 1px solid #e0e0e0; }</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="css-cores">
+      <h3 class="subsecao-titulo">3.5 — Cores e fundo</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>background-color</code></div>
+        <div class="termo-body">
+          <p>Define a cor de fundo sólida de um elemento.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.rodape { background-color: #0a0e23; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>background-image / background-size / background-position</code></div>
+        <div class="termo-body">
+          <p><code>background-image</code> define uma imagem de fundo (via <code>url()</code>). <code>background-size: cover</code> estica a imagem até cobrir todo o elemento, cortando o excesso. <code>background-position: center</code> garante que o corte mantenha o centro da imagem visível.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>carouselDiv.style.backgroundImage = `url('...${slide.Image}')`;
+carouselDiv.style.backgroundSize = "cover";
+carouselDiv.style.backgroundPosition = "center";</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>opacity</code> e <code>rgba()</code></div>
+        <div class="termo-body">
+          <p><code>opacity</code> controla a transparência do elemento <strong>inteiro</strong> (incluindo filhos). <code>rgba(r, g, b, a)</code> define transparência só na <strong>cor</strong> específica — o quarto valor (<code>a</code>, de alpha) vai de <code>0</code> (invisível) a <code>1</code> (sólido).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta { background-color: rgba(255, 255, 255, 0.5); }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>mix-blend-mode</code></div>
+        <div class="termo-body">
+          <p>Define como a cor de um elemento se "mistura" com o que está atrás dele. <code>multiply</code> escurece as áreas sobrepostas — usado pra remover visualmente o fundo branco de fotos de estúdio contra um fundo claro, sem precisar editar a imagem.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.card-imagem { mix-blend-mode: multiply; }</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="css-tipografia">
+      <h3 class="subsecao-titulo">3.6 — Tipografia</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>font-family</code></div>
+        <div class="termo-body">
+          <p>Define a fonte usada no texto. Geralmente lista várias opções em ordem de preferência, caso a primeira não esteja disponível no dispositivo do usuário.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>body { font-family: 'Poppins', sans-serif; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>font-size / font-weight</code></div>
+        <div class="termo-body">
+          <p><code>font-size</code> define o tamanho do texto. <code>font-weight</code> define a espessura (<code>400</code> = normal, <code>600</code>/<code>700</code> = negrito).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.rodape-wordmark { font-size: 2.5rem; font-weight: 700; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>text-align</code></div>
+        <div class="termo-body">
+          <p>Alinha o texto horizontalmente dentro do elemento — <code>left</code>, <code>center</code>, <code>right</code> ou <code>justify</code>.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.tabela-comparacao td { text-align: center; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>text-decoration</code></div>
+        <div class="termo-body">
+          <p>Controla linhas decorativas no texto — mais comum é <code>underline</code> (sublinhado, padrão em links) ou <code>none</code> (remove o sublinhado).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>#carousel-title a { text-decoration: underline; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>text-transform</code></div>
+        <div class="termo-body">
+          <p>Transforma a exibição do texto sem mudar o texto original no HTML — <code>uppercase</code> (maiúsculo), <code>lowercase</code>, <code>capitalize</code> (primeira letra de cada palavra maiúscula).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.eyebrow { text-transform: uppercase; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>letter-spacing</code></div>
+        <div class="termo-body">
+          <p>Adiciona espaçamento extra entre as letras do texto — usado geralmente em títulos pequenos/etiquetas pra dar um efeito mais "editorial".</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.eyebrow { letter-spacing: 3px; }</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+    <section id="css-outras">
+      <h3 class="subsecao-titulo">3.7 — Outras propriedades úteis</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>cursor</code></div>
+        <div class="termo-body">
+          <p>Define o formato do cursor do mouse ao passar sobre o elemento. <code>pointer</code> muda pra "mãozinha", sinalizando que é clicável.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.carousel-seta { cursor: pointer; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>accent-color</code></div>
+        <div class="termo-body">
+          <p>Muda a cor de destaque de elementos de formulário nativos do navegador (checkbox marcado, radio button) — sem precisar recriar o elemento do zero com CSS/JavaScript.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.card-checkbox { accent-color: #1351d8; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>object-fit</code></div>
+        <div class="termo-body">
+          <p>Controla como uma imagem se ajusta dentro de um espaço com tamanho fixo (usado em tags <code>&lt;img&gt;</code>, diferente do <code>background-size</code>, que é pra fundos). <code>cover</code> preenche cortando o excesso.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>img { width: 300px; height: 200px; object-fit: cover; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>aspect-ratio</code></div>
+        <div class="termo-body">
+          <p>Define a proporção largura/altura de um elemento, fazendo a altura se ajustar automaticamente conforme a largura muda. <code>16/9</code> é a proporção padrão de vídeos widescreen.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.video-wrapper { aspect-ratio: 16 / 9; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>overflow-y</code></div>
+        <div class="termo-body">
+          <p>Controla o que acontece quando o conteúdo é maior que o espaço disponível verticalmente. <code>auto</code> adiciona uma barra de rolagem só se necessário.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.popup-conteudo { max-height: 90vh; overflow-y: auto; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>display: none</code></div>
+        <div class="termo-body">
+          <p>Remove completamente o elemento da tela (ele nem ocupa espaço) — diferente de <code>opacity: 0</code>, que só torna invisível mas ainda ocupa o espaço. Usado pra esconder/mostrar o popup de comparação.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>function HideCompare() {
+    document.getElementById("compare").style.display = "none";
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="css-responsivo">
+      <h3 class="subsecao-titulo">3.8 — Responsividade</h3>
+
+      <article class="termo">
+        <div class="termo-header"><code>@media</code></div>
+        <div class="termo-body">
+          <p>Aplica um bloco de CSS <strong>somente</strong> quando certas condições da tela são atendidas — mais comum, a largura da janela. Permite ter layouts diferentes pra celular, tablet e desktop, no mesmo arquivo.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>@media (min-width: 249px) and (max-width: 480px) {
+    .cabecalho { grid-template-columns: 1fr; }
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="css-pseudo">
+      <h3 class="subsecao-titulo">3.9 — Pseudoclasses</h3>
+      <p style="color:#52606d; margin-bottom:1.2rem; font-size:0.95rem;">Pseudoclasses selecionam um elemento baseado num <strong>estado</strong> ou <strong>posição</strong>, sem precisar de uma classe extra no HTML.</p>
+
+      <article class="termo">
+        <div class="termo-header"><code>:hover</code></div>
+        <div class="termo-body">
+          <p>Aplica o estilo quando o mouse está <strong>passando por cima</strong> do elemento.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.link-menu:hover { transform: scale(1.05); }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>:focus</code></div>
+        <div class="termo-body">
+          <p>Aplica o estilo quando o elemento está <strong>selecionado/ativo</strong> — geralmente um campo de formulário em que o usuário acabou de clicar ou navegou até ele pelo teclado (Tab).</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>input:focus { border-color: #1351d8; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>:first-child / :nth-child()</code></div>
+        <div class="termo-body">
+          <p><code>:first-child</code> seleciona o primeiro filho de um elemento pai. <code>:nth-child(n)</code> seleciona uma posição específica (ou padrão, como pares/ímpares).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.tabela-comparacao td:first-child {
+    text-align: left;
+    font-weight: 600;
+}</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Documentação de HTML, JavaScript e CSS — baseada no projeto Ford Enter, material de apoio para revisão e estudo.</p>
+  </footer>
+
+</body>
+</html>

@@ -23,6 +23,7 @@
         <li><a href="#html-texto">Texto e links</a></li>
         <li><a href="#html-formulario">Formulário</a></li>
         <li><a href="#html-midia">Mídia e tabela</a></li>
+        <li><a href="#html-semanticas-extra">Outras tags semânticas</a></li>
       </ol>
     </div>
 
@@ -383,6 +384,21 @@
       </article>
 
       <article class="termo">
+        <div class="termo-header"><code>&lt;iframe&gt;</code></div>
+        <div class="termo-body">
+          <p>Incorpora o conteúdo de outra página/site <strong>dentro</strong> da própria página — usado quando não existe um jeito de trazer aquele conteúdo de outra forma (nesse caso, o player de vídeo do YouTube). Os atributos <code>allow="autoplay"</code> e <code>allowfullscreen</code> liberam o autoplay e o modo tela cheia dentro do player embutido.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>&lt;iframe
+  src="https://www.youtube.com/embed/vQsryuNmsL0?autoplay=1&amp;mute=1"
+  title="Vídeo de lançamento Ford Ranger"
+  allow="autoplay"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</pre>
+          <p style="margin-top:0.8rem; margin-bottom:0;">O <code>autoplay=1&amp;mute=1</code> na URL faz o vídeo começar sozinho, mas sem som — navegadores modernos bloqueiam autoplay <strong>com</strong> som, então mutar é obrigatório pra isso funcionar.</p>
+        </div>
+      </article>
+
+      <article class="termo">
         <div class="termo-header"><code>&lt;i&gt; (ícone)</code></div>
         <div class="termo-body">
           <p>Tecnicamente a tag <code>&lt;i&gt;</code> significa "texto em itálico" — mas bibliotecas de ícones como o Font Awesome "reaproveitam" ela como um espaço vazio pra desenhar um ícone via CSS, baseado na classe usada (<code>fa-brands fa-instagram</code>, por exemplo).</p>
@@ -404,6 +420,79 @@
     &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</pre>
+        </div>
+      </article>
+
+      <a href="#topo" class="voltar-indice">↑ Voltar ao índice</a>
+    </section>
+
+    <section id="html-semanticas-extra">
+      <h3 class="subsecao-titulo">1.6 — Outras tags semânticas úteis</h3>
+      <p style="color:#52606d; margin-bottom:1.2rem; font-size:0.95rem;">O projeto Ford Enter não precisou de nenhuma dessas — mas fazem parte do mesmo grupo de <code>header</code>/<code>nav</code>/<code>main</code>/<code>section</code>/<code>article</code>/<code>footer</code>, e é comum aparecerem em outros sites. Vale conhecer pra ter o quadro completo de HTML semântico.</p>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;aside&gt;</code></div>
+        <div class="termo-body">
+          <p>Marca um conteúdo <strong>relacionado, mas à parte</strong> do fluxo principal — como uma barra lateral, uma dica, ou um bloco de "veja também". Diferente de <code>&lt;section&gt;</code>, o conteúdo de dentro dele não é essencial pra entender a página.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>&lt;aside&gt;
+  &lt;h3&gt;Você também pode gostar&lt;/h3&gt;
+  &lt;a href="lancamento.html"&gt;Confira o novo lançamento&lt;/a&gt;
+&lt;/aside&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;figure&gt; e &lt;figcaption&gt;</code></div>
+        <div class="termo-body">
+          <p><code>figure</code> agrupa uma imagem (ou vídeo/gráfico) junto com sua legenda, de forma semântica — os dois "andam juntos" mesmo se o layout mover a figura pra outro lugar da página. <code>figcaption</code> é a legenda em si.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>&lt;figure&gt;
+  &lt;img src="ranger-xl.jpg" alt="Ford Ranger XL"&gt;
+  &lt;figcaption&gt;Ford Ranger XL Cabine Simples 2022&lt;/figcaption&gt;
+&lt;/figure&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;time&gt;</code></div>
+        <div class="termo-body">
+          <p>Marca uma data ou horário de um jeito que máquinas conseguem interpretar (via atributo <code>datetime</code>, no formato ISO), mesmo mostrando um texto mais "humano" na tela. Ajuda mecanismos de busca e leitores de tela a entenderem que aquilo é uma data.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>&lt;time datetime="2026-08-12"&gt;12 de agosto de 2026&lt;/time&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;details&gt; e &lt;summary&gt;</code></div>
+        <div class="termo-body">
+          <p>Cria uma "sanfona" (collapse/accordion) nativa do navegador, sem precisar de nenhum JavaScript. <code>summary</code> é o título sempre visível e clicável; o resto do conteúdo dentro de <code>details</code> só aparece quando o usuário clica pra abrir.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>&lt;details&gt;
+  &lt;summary&gt;Ficha técnica completa&lt;/summary&gt;
+  &lt;p&gt;Motor 2.0 Turbo Diesel, 170 cv...&lt;/p&gt;
+&lt;/details&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;mark&gt;</code></div>
+        <div class="termo-body">
+          <p>Destaca um trecho de texto, como se fosse passado um marca-texto — por padrão aparece com fundo amarelo, mas dá pra estilizar via CSS. Usado pra chamar atenção pra um termo específico dentro de um parágrafo, como resultado de uma busca.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>&lt;p&gt;Resultado da busca por &lt;mark&gt;Ranger&lt;/mark&gt;: 3 modelos encontrados.&lt;/p&gt;</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header"><code>&lt;address&gt;</code></div>
+        <div class="termo-body">
+          <p>Marca informações de contato — endereço físico, e-mail, telefone — do autor da página ou da empresa. Muitos navegadores exibem o conteúdo em itálico por padrão, mas o importante é o significado semântico, não a aparência.</p>
+          <span class="rotulo">Como poderia ser usado</span>
+          <pre>&lt;address&gt;
+  Av. Ford, 1000 — Camaçari, BA&lt;br&gt;
+  contato@ford.com.br
+&lt;/address&gt;</pre>
         </div>
       </article>
 
@@ -856,7 +945,7 @@ alert(`Obrigado sr(a) ${nome.value}...`);</pre>
       <article class="termo">
         <div class="termo-header"><code>position</code></div>
         <div class="termo-body">
-          <p><code>relative</code> mantém o elemento no fluxo normal, mas vira "ponto de referência" para filhos <code>absolute</code>. <code>absolute</code> tira o elemento do fluxo normal e o posiciona em relação ao ancestral <code>relative</code> mais próximo. <code>fixed</code> posiciona em relação à tela inteira, ignorando o scroll da página.</p>
+          <p><code>static</code> é o valor <strong>padrão</strong> — o elemento segue o fluxo normal da página, sem aceitar <code>top</code>/<code>left</code>/<code>right</code>/<code>bottom</code>. <code>relative</code> mantém o elemento nesse mesmo fluxo, mas vira "ponto de referência" para filhos <code>absolute</code>. <code>absolute</code> tira o elemento do fluxo normal e o posiciona em relação ao ancestral <code>relative</code> mais próximo. <code>fixed</code> posiciona em relação à tela inteira, ignorando o scroll da página.</p>
           <span class="rotulo">Exemplo no projeto</span>
           <pre>.carousel-wrapper { position: relative; }
 .carousel-seta { position: absolute; }
@@ -1006,6 +1095,19 @@ alert(`Obrigado sr(a) ${nome.value}...`);</pre>
           <p>Definem a largura e altura de um elemento. Podem usar unidades fixas (<code>px</code>) ou relativas (<code>%</code>, <code>vw</code>, <code>vh</code>).</p>
           <span class="rotulo">Exemplo no projeto</span>
           <pre>.carousel-seta { width: 44px; height: 44px; }</pre>
+        </div>
+      </article>
+
+      <article class="termo">
+        <div class="termo-header">Unidades: <code>rem</code>, <code>vw</code>/<code>vh</code> e <code>px</code></div>
+        <div class="termo-body">
+          <p><code>rem</code> é relativo ao tamanho de fonte raiz do documento — bom pra fontes e espaçamentos, porque escala de forma consistente em toda a página. <code>vw</code>/<code>vh</code> são relativos à largura/altura da <strong>tela</strong> (viewport) — úteis pra seções que devem preencher parte da tela, como um sticky footer. <code>px</code> é um valor fixo em pixels, bom pra detalhes pequenos que não devem mudar de tamanho (bordas finas, ícones).</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.pagina-wrapper { min-height: 100vh; }   /* preenche a altura da tela */
+.destaque { min-height: 70vh; }
+.input-busca-rodape { max-width: 60vw; } /* limita em telas estreitas */
+.logo { height: 60px; }                  /* tamanho fixo */
+gap: 1.5rem;                             /* espaçamento consistente */</pre>
         </div>
       </article>
 
@@ -1246,11 +1348,18 @@ carouselDiv.style.backgroundPosition = "center";</pre>
       <article class="termo">
         <div class="termo-header"><code>@media</code></div>
         <div class="termo-body">
-          <p>Aplica um bloco de CSS <strong>somente</strong> quando certas condições da tela são atendidas — mais comum, a largura da janela. Permite ter layouts diferentes pra celular, tablet e desktop, no mesmo arquivo.</p>
-          <span class="rotulo">Exemplo no projeto</span>
+          <p>Aplica um bloco de CSS <strong>somente</strong> quando certas condições da tela são atendidas — mais comum, a largura da janela, usando <code>min-width</code> e/ou <code>max-width</code>. Permite ter layouts diferentes pra celular, tablet e desktop a partir do mesmo arquivo CSS.</p>
+          <span class="rotulo">Exemplo no projeto (as 3 faixas usadas)</span>
           <pre>@media (min-width: 249px) and (max-width: 480px) {
+    /* celular: empilha cabeçalho e colunas do Contato */
     .cabecalho { grid-template-columns: 1fr; }
-}</pre>
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+    /* tablet: mantém lado a lado, só com espaçamentos menores */
+}
+
+/* acima de 1024px: usa os estilos padrão do arquivo, sem media query */</pre>
         </div>
       </article>
 
@@ -1273,9 +1382,11 @@ carouselDiv.style.backgroundPosition = "center";</pre>
       <article class="termo">
         <div class="termo-header"><code>:focus</code></div>
         <div class="termo-body">
-          <p>Aplica o estilo quando o elemento está <strong>selecionado/ativo</strong> — geralmente um campo de formulário em que o usuário acabou de clicar ou navegou até ele pelo teclado (Tab).</p>
-          <span class="rotulo">Como poderia ser usado</span>
-          <pre>input:focus { border-color: #1351d8; }</pre>
+          <p>Aplica o estilo quando o elemento está <strong>selecionado/ativo</strong> — geralmente um campo de formulário em que o usuário acabou de clicar, ou qualquer elemento em que o usuário navegou pelo teclado (Tab). Manter um estilo de <code>:focus</code> visível é importante pra quem não usa mouse.</p>
+          <span class="rotulo">Exemplo no projeto</span>
+          <pre>.link-menu:focus {
+    outline: 2px solid #1351d8;
+}</pre>
         </div>
       </article>
 
